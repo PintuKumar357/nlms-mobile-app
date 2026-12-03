@@ -23,8 +23,7 @@
                     <!-- Site info with URL and clickable. -->
                     <ion-item button class="core-usermenu-siteinfo ion-text-wrap" lines="full" [detail]="false" [href]="siteUrl" core-link>
                         <ion-label>
-                            <!-- Show site logo. -->
-                            <core-site-logo [hideOnError]="true" siteNameMode="p" />
+                            <ng-container *ngTemplateOutlet="accountBrand" />
                             <a [href]="siteUrl" core-link class="core-usermenu-siteurl">{{ siteUrl }}</a>
                         </ion-label>
                     </ion-item>
@@ -32,8 +31,7 @@
                     <!-- Site info without URL and not clickable. -->
                     <ion-item class="core-usermenu-siteinfo ion-text-wrap" lines="full" [detail]="false">
                         <ion-label>
-                            <!-- Show site logo. -->
-                            <core-site-logo [hideOnError]="true" siteNameMode="p" />
+                            <ng-container *ngTemplateOutlet="accountBrand" />
                         </ion-label>
                     </ion-item>
                 }
@@ -108,6 +106,11 @@
         </ion-button>
     </div>
 </ion-footer>
+
+<ng-template #accountBrand>
+    <img class="core-usermenu-app-logo" src="assets/img/login_logo.png" alt="">
+    <core-site-logo [showLogo]="false" siteNameMode="p" />
+</ng-template>
 
 <ng-template #menuHandler let-handlerUntyped="handler" let-typeClass="class" let-addSeparator="addSeparator">
     @let handler = castHandlerType(handlerUntyped);

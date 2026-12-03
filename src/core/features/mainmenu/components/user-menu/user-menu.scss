@@ -22,10 +22,16 @@
     }
 }
 
-core-site-logo {
-    --core-site-logo-margin: 0px auto 8px auto;
-    --core-site-logo-max-height: var(--core-user-menu-site-logo-max-height);
+.core-usermenu-app-logo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: var(--core-user-menu-site-logo-max-height);
+    object-fit: contain;
+    margin: 0 auto 8px;
+}
 
+core-site-logo {
     --core-site-logo-sitename-font: var(--mdl-typography-subtitle-font-lg);
     --core-site-logo-sitename-margin-bottom: 2px;
 }

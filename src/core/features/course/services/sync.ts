@@ -260,8 +260,11 @@ export class CoreCourseSyncProvider extends CoreSyncBaseProvider<CoreCourseSyncR
 
         if (result.updated) {
             try {
-                // Update data.
-                await CoreCourse.invalidateSections(courseId, siteId);
+                // Update data. The course progress comes from the user courses, invalidate them too.
+                await Promise.all([
+                    CoreCourse.invalidateSections(courseId, siteId),
+                    CoreCourses.invalidateUserCourses(siteId),
+                ]);
 
                 const currentSite = CoreSites.getCurrentSite();
 
